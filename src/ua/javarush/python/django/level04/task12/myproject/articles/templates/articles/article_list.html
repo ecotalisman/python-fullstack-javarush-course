@@ -1,0 +1,25 @@
+<!-- Template for displaying the article list -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Article list</title>
+</head>
+<body>
+    <h1>Article list</h1>
+    <!-- Link to the new article page -->
+    <a href="{% url 'article_create' %}">Create a new article</a>
+    <ul>
+        {% for article in articles %}
+            <li>
+                <h2>{{ article.title }}</h2>
+                <p>{{ article.text }}</p>
+                <!-- Link for editing the article -->
+                <a href="{% url 'article_update' article.pk %}">Edit</a>
+            </li>
+        {% empty %}
+            <li>No articles available</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

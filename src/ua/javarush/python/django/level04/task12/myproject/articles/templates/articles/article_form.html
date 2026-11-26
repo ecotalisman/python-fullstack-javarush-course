@@ -1,0 +1,19 @@
+<!-- Template for the article create and edit form -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{% if object %}Edit article{% else %}Create article{% endif %}</title>
+</head>
+<body>
+    <h1>{% if object %}Edit article{% else %}Create article{% endif %}</h1>
+    <!-- The form is submitted via POST -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- Render the form using built-in formatting -->
+        <button type="submit">Save</button>
+    </form>
+    <!-- Link back to the article list -->
+    <a href="{% url 'article_list' %}">Back to the article list</a>
+</body>
+</html>
